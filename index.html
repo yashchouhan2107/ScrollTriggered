@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stunning Scroll Experience</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    
+    <!-- Smooth Scroll Wrapper for Lenis (Optional but good for premium feel, we'll try vanilla CSS first with GSAP ScrollTrigger) -->
+    <div id="smooth-wrapper">
+        <div id="smooth-content">
+
+            <!-- Hero Section -->
+            <section class="hero" id="hero">
+                <div class="hero-container">
+                    <h1 class="hero-title">
+                        <div class="hero-line"><span class="hero-text">Experience</span></div>
+                        <div class="hero-line"><span class="hero-text">The Next Level</span></div>
+                        <div class="hero-line"><span class="hero-text">Of Digital Design.</span></div>
+                    </h1>
+                </div>
+            </section>
+
+            <!-- Text Highlight Section -->
+            <section class="text-highlight">
+                <div class="highlight-container">
+                    <p id="split-text">
+                        Creating immersive visual experiences that captivate, engage, and inspire the modern digital landscape. We craft perfection at every pixel.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Horizontal Scroll Section -->
+            <section class="horizontal-scroll" id="horizontal">
+                <div class="horizontal-container">
+                    <div class="horizontal-panel">
+                        <img src="images/hero_abstract_1775539471143.png" alt="Abstract Glassmorphism">
+                        <div class="panel-content">
+                            <h2>Abstract Visions</h2>
+                            <p>Exploring the depths of geometric purity.</p>
+                        </div>
+                    </div>
+                    <div class="horizontal-panel">
+                        <img src="images/architecture_minimal_1775539490575.png" alt="Minimal Architecture">
+                        <div class="panel-content">
+                            <h2>Minimal Spaces</h2>
+                            <p>Designing structures that breathe life.</p>
+                        </div>
+                    </div>
+                    <div class="horizontal-panel">
+                        <img src="images/parallax_landscape_1775539507765.png" alt="Moody Landscape">
+                        <div class="panel-content">
+                            <h2>Dynamic Flows</h2>
+                            <p>Fluid motion in a static world.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Parallax Image Section -->
+            <section class="parallax-section">
+                <div class="parallax-container">
+                    <div class="parallax-image-wrapper">
+                        <img class="parallax-image" src="images/architecture_minimal_1775539490575.png" alt="Parallax Background">
+                    </div>
+                    <h2 class="parallax-text">Unmasking The Future</h2>
+                </div>
+            </section>
+
+            <!-- Regular Content Section -->
+            <section class="content-section">
+                <div class="content-container">
+                    <h2>Elevate Your Brand</h2>
+                    <p>Contact us to start your next premium showcase. We bring senior-level expertise to every aspect of the build, ensuring top performance and a stunning aesthetic.</p>
+                    <a href="#" class="cta-button">Get in touch</a>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Parallax Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h2>Ready to Build?</h2>
+            <p>&copy; 2026 Premium Digital Agency. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- GSAP Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <!-- SplitText alternative if we don't have Club GSAP -> we can write a small custom function in script.js to split text -->
+    <script src="script.js"></script>
+</body>
+</html>

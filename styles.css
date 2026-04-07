@@ -1,0 +1,242 @@
+:root {
+    --bg-color: #050505;
+    --text-color: #f0f0f0;
+    --accent-color: #ffffff;
+    --dim-text: #4a4a4a;
+    --font-heading: 'Syne', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    font-family: var(--font-body);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Typography Utilities */
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    font-weight: 800;
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 5vw;
+}
+
+.hero-title {
+    font-size: clamp(3rem, 8vw, 8rem);
+    line-height: 1.1;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+}
+
+.hero-line {
+    overflow: hidden;
+    /* This allows the text to slide up smoothly */
+}
+
+.hero-text {
+    display: inline-block;
+    transform: translateY(110%); /* Starting position for animation */
+}
+
+/* Text Highlight Section */
+.text-highlight {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5rem 5vw;
+}
+
+.highlight-container p {
+    font-size: clamp(2rem, 5vw, 4rem);
+    line-height: 1.3;
+    font-weight: 600;
+    font-family: var(--font-heading);
+    max-width: 1200px;
+    color: var(--dim-text);
+}
+
+.highlight-container p span {
+    transition: color 0.3s ease;
+}
+
+/* Horizontal Scroll Section */
+.horizontal-scroll {
+    overflow: hidden;
+}
+
+.horizontal-container {
+    display: flex;
+    width: 300vw; /* 3 panels * 100vw */
+    height: 100vh;
+}
+
+.horizontal-panel {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 5vw;
+}
+
+.horizontal-panel img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70vw;
+    height: 80vh;
+    object-fit: cover;
+    filter: brightness(0.6);
+    border-radius: 20px;
+}
+
+.panel-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.panel-content h2 {
+    font-size: clamp(3rem, 7vw, 6rem);
+    margin-bottom: 1rem;
+}
+
+.panel-content p {
+    font-size: 1.5rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Parallax Image Section */
+.parallax-section {
+    position: relative;
+    height: 120vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.parallax-image-wrapper {
+    position: absolute;
+    top: 10vh;
+    left: 10vw;
+    width: 80vw;
+    height: 100vh;
+    overflow: hidden;
+    clip-path: inset(20% 20% 20% 20%); /* Will animate out */
+    border-radius: 40px;
+}
+
+.parallax-image {
+    width: 100%;
+    height: 120%; /* Extra height for parallax effect */
+    object-fit: cover;
+    transform: scale(1.2); /* Will scale down */
+}
+
+.parallax-text {
+    position: relative;
+    z-index: 2;
+    font-size: clamp(4rem, 8vw, 7rem);
+    text-align: center;
+    text-transform: uppercase;
+    mix-blend-mode: difference;
+    color: white;
+    /* Parallax effect on scroll via GSAP */
+}
+
+/* Content Section */
+.content-section {
+    padding: 10rem 5vw;
+    text-align: center;
+    background-color: var(--bg-color);
+}
+
+.content-section h2 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    margin-bottom: 2rem;
+}
+
+.content-section p {
+    font-size: 1.5rem;
+    max-width: 800px;
+    margin: 0 auto 3rem;
+    color: #a0a0a0;
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 1rem 3rem;
+    background-color: #fff;
+    color: #000;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.cta-button:hover {
+    transform: scale(1.05);
+    background-color: #e0e0e0;
+}
+
+/* Footer Section */
+.footer {
+    height: 80vh;
+    background-color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    z-index: -1;
+    /* This creates a reveal effect where footer is behind the content */
+}
+
+.footer-content h2 {
+    font-size: 5rem;
+    margin-bottom: 2rem;
+}
+
+.footer-content p {
+    color: #666;
+}
+
+/* Footer wrapper magic to make it unmask */
+body {
+    background-color: #000;
+}
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1;
+}
+#smooth-wrapper {
+    background-color: var(--bg-color);
+    position: relative;
+    z-index: 2;
+    margin-bottom: 80vh; /* space for fixed footer reveal */
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
